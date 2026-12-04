@@ -1,0 +1,497 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background-color:#111111;
+    color:#ffffff;
+}
+
+body.light{
+    background-color:#e3f1f3;
+    color:black;
+}
+
+a{
+    text-decoration:none;
+}
+
+ul{
+    list-style:none;
+}
+
+section{
+    padding:100px 50px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:36px;
+    color:#e3f1f3;
+}
+
+body.light h2{
+    color:black;
+}
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background-color:rgba(0,0,0,0.95);
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+body.light .navbar{
+    background-color:white;
+}
+
+.logo h1{
+    color:#e3f1f3;
+    font-size:30px;
+}
+
+.menu{
+    display:flex;
+    gap:25px;
+}
+
+.menu a{
+    color:white;
+    transition:0.4s;
+}
+
+body.light .menu a{
+    color:black;
+}
+
+.menu a:hover{
+    color:#6ca7b1;
+}
+
+#themeBtn{
+    padding:10px 15px;
+    border:none;
+    background-color:#6ca7b1;
+    color:white;
+    cursor:pointer;
+    border-radius:5px;
+    transition:0.4s;
+}
+
+#themeBtn:hover{
+    background-color:white;
+    color:black;
+}
+
+#accueil{
+    min-height:100vh;
+    background-color:#111111;
+    background-image:url("https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/d7/2f/bf/d72fbf06-393a-defd-3848-4022b3d13837/ami-identity-dbba30dcf87b3bfd29853a50772ee237-2025-07-09T21-11-55.837Z_cropped.png/2400x1350vf.webp"), linear-gradient(135deg, #111111, #1c3a40, #6ca7b1);
+    background-repeat:no-repeat;
+    background-position:center center;
+    background-size:cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.overlay{
+    background-color:rgba(0,0,0,0.7);
+    padding:50px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.overlay h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.overlay p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.accueil-buttons a{
+    display:inline-block;
+    margin:10px;
+    padding:15px 25px;
+    background-color:#6ca7b1;
+    color:white;
+    border-radius:5px;
+    transition:0.4s;
+}
+
+.accueil-buttons a:hover{
+    transform:scale(1.05);
+}
+
+.members-container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:nowrap;
+    margin-top:40px;
+}
+
+.member-card{
+    background-color:#222222;
+    width:320px;
+    padding:20px;
+    text-align:center;
+    border-radius:15px;
+    transition:0.5s;
+}
+
+body.light .member-card{
+    background-color:white;
+    color:black;
+}
+
+.member-card:hover{
+    transform:translateY(-10px);
+}
+
+.member-card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:12px;
+    display:block;
+}
+
+.member-card h3{
+    margin-top:15px;
+    margin-bottom:10px;
+    font-size:20px;
+}
+
+.member-card p{
+    font-size:18px;
+}
+
+.albums-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+}
+
+.album-card{
+    width:260px;
+    background-color:#222222;
+    border-radius:10px;
+    text-align:center;
+    overflow:hidden;
+    transition:0.5s;
+}
+
+body.light .album-card{
+    background-color:white;
+    color:black;
+}
+
+.album-card:hover{
+    transform:scale(1.05);
+}
+
+.album-card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.album-card h3{
+    margin-top:10px;
+}
+
+.album-card p{
+    margin:15px;
+}
+
+#searchInput{
+    width:100%;
+    padding:15px;
+    margin-bottom:20px;
+    border:none;
+    border-radius:5px;
+}
+
+#albumFilter{
+    width:100%;
+    padding:15px;
+    margin-bottom:40px;
+}
+
+#songsContainer{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.song-card{
+    background-color:#222222;
+    width:280px;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.song-card button{
+    margin-top:10px;
+    padding:10px;
+    border:none;
+    cursor:pointer;
+    background-color:#6ca7b1;
+    color:white;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background-color:rgba(0,0,0,0.8);
+    z-index:2000;
+}
+
+.modal-content{
+    width:60%;
+    margin:120px auto;
+    background-color:white;
+    color:black;
+    padding:30px;
+    border-radius:10px;
+}
+
+#closeModal{
+    float:right;
+    cursor:pointer;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.concert-card{
+    background-color:#222222;
+    width:400px;
+    margin:auto;
+    padding:30px;
+    text-align:center;
+    border-radius:10px;
+}
+.concert-card img{
+    width: 350px;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:20px;
+    display:block;
+}
+
+#countdown{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin-top:50px;
+}
+
+#countdown div{
+    background-color:#6ca7b1;
+    width:110px;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+}
+
+#countdown span{
+    font-size:32px;
+    font-weight:bold;
+}
+
+#guestbookForm{
+    max-width:700px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+}
+
+#guestbookForm input,
+#guestbookForm textarea{
+    margin-bottom:20px;
+    padding:15px;
+}
+
+#guestbookForm input[type="submit"]{
+    background-color:#6ca7b1;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#messagesContainer{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    max-width:800px;
+    margin:auto;
+}
+
+.message-card{
+    background-color:#222222;
+    padding:20px;
+    border-radius:10px;
+}
+
+body.light .message-card{
+    background-color:white;
+    color:black;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background-color:black;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.05);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+.logo{
+    animation:pulse 3s infinite;
+}
+
+@media screen and (max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .menu{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    #countdown{
+        flex-wrap:wrap;
+    }
+
+}
+
+@media screen and (max-width:600px){
+
+    section{
+        padding:90px 20px;
+    }
+
+    .overlay h2{
+        font-size:30px;
+    }
+
+    .overlay p{
+        font-size:16px;
+    }
+
+    .modal-content{
+        width:90%;
+    }
+
+}
+
+/* ===== Corrections et améliorations ===== */
+
+/* Mode clair : le texte de l'accueil restait noir sur fond sombre */
+body.light .overlay h2,
+body.light .overlay p{
+    color:white;
+}
+
+body.light .song-card,
+body.light .concert-card{
+    background-color:white;
+    color:black;
+}
+
+body.light footer{
+    background-color:white;
+    color:black;
+}
+
+#countdown div{
+    color:white;
+}
+
+/* Survol et focus (pseudo-classes) */
+.song-card{
+    transition:0.4s;
+}
+
+.song-card:hover{
+    transform:translateY(-8px);
+}
+
+.song-card button:hover,
+#guestbookForm input[type="submit"]:hover{
+    background-color:white;
+    color:black;
+}
+
+#searchInput:focus,
+#albumFilter:focus,
+#guestbookForm input:focus,
+#guestbookForm textarea:focus{
+    outline:3px solid #6ca7b1;
+}
+
+#closeModal:hover{
+    color:#6ca7b1;
+}
+
+/* Les 5 cartes des membres débordaient sur petits écrans */
+@media screen and (max-width:1400px){
+
+    .members-container{
+        flex-wrap:wrap;
+    }
+
+}
+
+/* La barre fixe est plus haute en mobile : on décale les sections */
+@media screen and (max-width:900px){
+
+    section{
+        padding-top:170px;
+    }
+
+    .concert-card{
+        width:100%;
+    }
+
+}
