@@ -2,6 +2,9 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
+}
+
+html{
     scroll-behavior:smooth;
 }
 
@@ -56,9 +59,18 @@ body.light .navbar{
     background-color:white;
 }
 
+.modal-content p{
+    margin-bottom:10px;
+    line-height:1.6;
+}
+
 .logo h1{
     color:#e3f1f3;
     font-size:30px;
+}
+
+body.light .logo h1{
+    color:#111111;
 }
 
 .menu{
@@ -141,13 +153,13 @@ body.light .menu a{
     justify-content:center;
     align-items:flex-start;
     gap:20px;
-    flex-wrap:nowrap;
+    flex-wrap:wrap;
     margin-top:40px;
 }
 
 .member-card{
     background-color:#222222;
-    width:320px;
+    width:260px;
     padding:20px;
     text-align:center;
     border-radius:15px;
@@ -271,6 +283,7 @@ body.light .album-card{
 
 .modal-content{
     width:60%;
+    max-width:800px;
     margin:120px auto;
     background-color:white;
     color:black;
@@ -281,20 +294,25 @@ body.light .album-card{
 #closeModal{
     float:right;
     cursor:pointer;
-    font-size:25px;
+    font-size:30px;
     font-weight:bold;
+    line-height:1;
+    background:none;
+    border:none;
+    color:inherit;
 }
 
 .concert-card{
     background-color:#222222;
-    width:400px;
+    width:100%;
+    max-width:400px;
     margin:auto;
     padding:30px;
     text-align:center;
     border-radius:10px;
 }
 .concert-card img{
-    width: 350px;
+    width:100%;
     height:220px;
     object-fit:cover;
     border-radius:10px;
@@ -448,7 +466,6 @@ body.light footer{
     color:white;
 }
 
-/* Survol et focus (pseudo-classes) */
 .song-card{
     transition:0.4s;
 }
@@ -474,16 +491,6 @@ body.light footer{
     color:#6ca7b1;
 }
 
-/* Les 5 cartes des membres débordaient sur petits écrans */
-@media screen and (max-width:1400px){
-
-    .members-container{
-        flex-wrap:wrap;
-    }
-
-}
-
-/* La barre fixe est plus haute en mobile : on décale les sections */
 @media screen and (max-width:900px){
 
     section{
@@ -494,4 +501,14 @@ body.light footer{
         width:100%;
     }
 
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{
+        animation:none !important;
+        transition:none !important;
+    }
+    html{
+        scroll-behavior:auto;
+    }
 }
